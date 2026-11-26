@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV360 Bridge</string>
+    <string name="accessibility_description">Dịch vụ trợ năng dự phòng cho TV360 Bridge (hỗ trợ Home, Quay lại và báo ứng dụng đang mở ngay cả khi không bật ADB).</string>
+</resources>

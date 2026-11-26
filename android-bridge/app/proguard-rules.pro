@@ -1,0 +1,3 @@
+-keep class dadb.** { *; }
+-keep class okio.** { *; }
+-keep class okhttp3.** { *; }

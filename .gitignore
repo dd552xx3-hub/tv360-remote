@@ -3,3 +3,8 @@ node_modules/
 *.log
 .env
 .env.*
+dist/
+android-bridge/.gradle/
+android-bridge/**/build/
+android-bridge/local.properties
+android-bridge/.idea/
