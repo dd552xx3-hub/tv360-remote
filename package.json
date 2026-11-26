@@ -1,0 +1,10 @@
+{
+  "name": "tv360-remote-pwa",
+  "version": "1.0.0",
+  "description": "Web App / PWA điều khiển Box Viettel TV360 từ xa qua MQTT (4G/WiFi)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test:mqtt": "node tests/mqtt-check.mjs"
+  }
+}

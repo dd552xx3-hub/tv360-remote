@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Box Viettel TV360 Giả lập (MQTT Bridge Test)</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="sim-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">BOX</div>
+        <div class="brand-meta">
+          <h1 class="brand-title">Viettel TV360 Box — Giả lập Bridge (MQTT)</h1>
+          <div class="status-pill">
+            <span class="dot connecting" id="simDot"></span>
+            <span id="simStatus">Đang kết nối MQTT Cloud...</span>
+          </div>
+        </div>
+      </div>
+      <a class="sim-link" id="backToRemoteLink" href="./index.html">Mở Remote</a>
+    </header>
+
+    <!-- Simulated TV Screen -->
+    <div class="tv-frame">
+      <div class="tv-screen" id="tvScreen">
+        <div class="tv-hud">
+          <span class="tv-app-badge" id="tvAppName">TV360</span>
+          <span style="font-size:12.5px; color:#cbd5e1;" id="tvChannelBanner">Kênh 1 · VTV1 HD</span>
+        </div>
+
+        <div class="tv-grid" id="tvGrid"></div>
+
+        <div class="tv-osd">
+          <div id="tvLastAction">Chờ lệnh từ điện thoại qua MQTT Cloud...</div>
+          <div class="vol-meter">
+            <span id="tvVolText">🔊 60%</span>
+            <div class="vol-track"><div class="vol-fill" id="tvVolFill" style="width:60%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tv-sleep-overlay" id="tvSleepOverlay">Màn hình đang ngủ (Standby) — Bấm Nguồn hoặc Mở màn trên Remote</div>
+    </div>
+
+    <!-- Config info & ADB Console -->
+    <section class="deck">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:12.5px; color:#cbd5e1;">
+          <b>Phòng:</b> <code id="simRoomLabel">...</code> ·
+          <b>Mã PIN:</b> <code id="simPinLabel">...</code>
+        </div>
+        <span class="hint">Tắt tab này sẽ kích hoạt LWT báo Box Offline ngay lập tức</span>
+      </div>
+      <div class="log-box" id="simLogBox" style="max-height:240px;"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/simulator.js"></script>
+</body>
+</html>

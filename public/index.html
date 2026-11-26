@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TV360 Remote — Điều khiển Box Viettel</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">TV360</div>
+        <div class="brand-meta">
+          <h1 class="brand-title" id="deviceTitle">Box Viettel Phòng Khách</h1>
+          <div class="status-pill">
+            <span class="dot connecting" id="mqttDot"></span>
+            <span id="mqttStatusText">Đang kết nối MQTT Cloud...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnShareQuick" title="Chia sẻ cấu hình cho người nhà" aria-label="Chia sẻ">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button class="icon-btn" id="btnOpenSettings" title="Cài đặt MQTT & Kênh" aria-label="Cài đặt">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Box Telemetry -->
+    <section class="telemetry-bar" aria-live="polite">
+      <div class="telemetry-left">
+        <span class="badge badge-wait" id="boxBadge">Chờ Box...</span>
+        <span class="telemetry-text" id="boxDetail">Chưa nhận tín hiệu từ Box</span>
+      </div>
+      <button class="telemetry-ping" id="btnPingBox" title="Bấm để kiểm tra ping tới Box">PING</button>
+    </section>
+
+    <!-- Main Tactile Remote Body -->
+    <main class="remote-body">
+      <!-- Top Controls: Power, Wake, Mute, TV -->
+      <div class="top-controls">
+        <button class="r-btn r-btn-power" data-key="POWER" aria-label="Nguồn">
+          <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </button>
+        <button class="r-btn r-btn-util" data-key="WAKEUP" aria-label="Đánh thức màn hình">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          <span>Mở màn</span>
+        </button>
+        <button class="r-btn r-btn-util" data-key="VOLUME_MUTE" aria-label="Tắt tiếng">
+          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span>Tắt tiếng</span>
+        </button>
+        <button class="r-btn r-btn-util" data-key="TV" aria-label="Truyền hình">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+          <span>Live TV</span>
+        </button>
+      </div>
+
+      <!-- Quick Apps & Favorite Channels -->
+      <div class="strip-section">
+        <div class="scroll-strip" id="quickAppsStrip"></div>
+        <div class="scroll-strip" id="favChannelsStrip"></div>
+      </div>
+
+      <!-- Center Cluster: VOL Rocker | D-Pad | CH Rocker -->
+      <div class="nav-cluster">
+        <div class="rocker" aria-label="Âm lượng">
+          <button class="rocker-btn" data-key="VOLUME_UP" data-repeat="true" aria-label="Tăng âm lượng">+</button>
+          <span class="rocker-label" id="volLabel">VOL</span>
+          <button class="rocker-btn" data-key="VOLUME_DOWN" data-repeat="true" aria-label="Giảm âm lượng">−</button>
+        </div>
+
+        <div class="dpad-wrap">
+          <div class="dpad" role="group" aria-label="Điều hướng">
+            <button class="dpad-dir dpad-up" data-key="DPAD_UP" data-repeat="true" aria-label="Lên">
+              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+            <button class="dpad-dir dpad-down" data-key="DPAD_DOWN" data-repeat="true" aria-label="Xuống">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button class="dpad-dir dpad-left" data-key="DPAD_LEFT" data-repeat="true" aria-label="Trái">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="dpad-dir dpad-right" data-key="DPAD_RIGHT" data-repeat="true" aria-label="Phải">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="dpad-ok" data-key="DPAD_CENTER" aria-label="OK">OK</button>
+          </div>
+        </div>
+
+        <div class="rocker" aria-label="Chuyển kênh">
+          <button class="rocker-btn" data-key="CHANNEL_UP" data-repeat="true" aria-label="Kênh tiếp theo">▲</button>
+          <span class="rocker-label">CH</span>
+          <button class="rocker-btn" data-key="CHANNEL_DOWN" data-repeat="true" aria-label="Kênh trước">▼</button>
+        </div>
+      </div>
+
+      <!-- Android TV Core Navigation -->
+      <div class="core-nav">
+        <button class="r-btn r-btn-core" data-key="BACK">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Quay lại</span>
+        </button>
+        <button class="r-btn r-btn-core" data-key="HOME">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="r-btn r-btn-core" data-key="MENU">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Multi-Mode Deck: Numpad / Media+Keyboard / Telemetry Log -->
+    <section class="deck">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="numpad" role="tab">Phím số 0–9</button>
+        <button class="tab-btn" data-tab="media" role="tab">Media & Gõ chữ</button>
+        <button class="tab-btn" data-tab="logs" role="tab">Nhật ký MQTT</button>
+      </div>
+
+      <!-- Tab 1: Numpad -->
+      <div class="tab-panel active" id="tab-numpad">
+        <div class="dial-preview">
+          <span>Nhập số kênh TV360:</span>
+          <span class="dial-digits" id="dialDigits">---</span>
+        </div>
+        <div class="numpad-grid">
+          <button class="r-btn num-btn" data-digit="1">1</button>
+          <button class="r-btn num-btn" data-digit="2">2</button>
+          <button class="r-btn num-btn" data-digit="3">3</button>
+          <button class="r-btn num-btn" data-digit="4">4</button>
+          <button class="r-btn num-btn" data-digit="5">5</button>
+          <button class="r-btn num-btn" data-digit="6">6</button>
+          <button class="r-btn num-btn" data-digit="7">7</button>
+          <button class="r-btn num-btn" data-digit="8">8</button>
+          <button class="r-btn num-btn" data-digit="9">9</button>
+          <button class="r-btn num-btn num-btn-action" id="btnDialClear">Xóa</button>
+          <button class="r-btn num-btn" data-digit="0">0</button>
+          <button class="r-btn num-btn num-btn-action num-btn-go" id="btnDialGo">Vào kênh</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Media & Keyboard -->
+      <div class="tab-panel" id="tab-media">
+        <div class="media-row">
+          <button class="r-btn" data-key="MEDIA_REWIND" title="Tua lùi">
+            <svg viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>
+          </button>
+          <button class="r-btn" data-key="MEDIA_PLAY_PAUSE" title="Phát / Tạm dừng">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <button class="r-btn" data-key="MEDIA_FAST_FORWARD" title="Tua tới">
+            <svg viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+          </button>
+        </div>
+        <form class="text-send-form" id="textSendForm">
+          <input
+            type="text"
+            class="text-input"
+            id="tvTextInput"
+            placeholder="Gõ tìm kiếm YouTube / TV360 gửi lên TV..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Gửi</button>
+        </form>
+        <p class="hint">Mẹo: Mở ô tìm kiếm trên YouTube/TV360, gõ chữ tại đây rồi bấm <b>Gửi</b> để tìm cực nhanh thay vì bấm từng chữ bằng mũi tên.</p>
+      </div>
+
+      <!-- Tab 3: Live MQTT + ADB Debug Log -->
+      <div class="tab-panel" id="tab-logs">
+        <div class="log-box" id="logBox">
+          <div class="log-item"><span class="log-time">--:--:--</span> Sẵn sàng khởi tạo kết nối MQTT...</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="hint" id="topicSummary">Topic: ...</span>
+          <button class="btn-secondary" id="btnClearLogs" style="height:30px; font-size:11.5px;">Xóa log</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulator Quick Launch Banner -->
+    <div class="sim-banner">
+      <div>
+        <strong>Thử bấm xuyên 4G ngay bây giờ!</strong>
+        <span>Mở Box TV360 Giả lập trên tab khác để test tín hiệu MQTT thật.</span>
+      </div>
+      <a class="sim-link" id="openSimulatorLink" href="./simulator.html" target="_blank" rel="noopener">Mở Box giả lập</a>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Cài đặt kết nối 4G / MQTT</h2>
+        <button class="icon-btn" id="btnCloseSettings" aria-label="Đóng">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="cfgDeviceName">Tên Box hiển thị</label>
+        <input type="text" id="cfgDeviceName" placeholder="VD: Box Viettel Phòng Khách" />
+      </div>
+
+      <div class="field">
+        <label for="cfgRoomId">Mã phòng ghép nối (Room ID — nhập giống nhau trên Box)</label>
+        <div class="field-row">
+          <input type="text" id="cfgRoomId" />
+          <button type="button" class="btn-secondary" id="btnGenRoom">Tạo mới</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cfgPin">Mã PIN bảo mật 6 số (chống người lạ gửi lệnh)</label>
+        <div class="field-row">
+          <input type="text" id="cfgPin" inputmode="numeric" maxlength="12" />
+          <button type="button" class="btn-secondary" id="btnGenPin">Ngẫu nhiên</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label for="cfgBrokerPreset">Máy chủ MQTT Cloud</label>
+        <select id="cfgBrokerPreset"></select>
+        <p class="hint" id="brokerPresetNote"></p>
+      </div>
+
+      <div class="field" id="customBrokerFields" style="display:none; gap:8px;">
+        <label for="cfgBrokerUrl">WebSocket URL (wss://...)</label>
+        <input type="url" id="cfgBrokerUrl" placeholder="wss://xxx.s1.eu.hivemq.cloud:8884/mqtt" />
+        <div class="field-row">
+          <input type="text" id="cfgUsername" placeholder="Username (nếu có)" />
+          <input type="password" id="cfgPassword" placeholder="Password (nếu có)" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>Danh sách kênh bấm nhanh (1 chạm)</label>
+        <div class="channel-editor-list" id="channelEditorList"></div>
+        <button type="button" class="btn-secondary" id="btnAddChannel" style="margin-top:4px;">+ Thêm kênh yêu thích</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>Chia sẻ cho người nhà (mở link là điều khiển được luôn)</label>
+        <button type="button" class="btn-secondary" id="btnCopyShareLink">Sao chép đường link ghép nối sẵn</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="btnCancelSettings">Hủy</button>
+        <button type="button" class="btn-primary" id="btnSaveSettings">Lưu & Kết nối lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
